@@ -68,6 +68,12 @@ public class LoginSteps {
         assertEquals(Collections.nCopies(2, message), loginPage.getFieldErrors());
     }
 
+    @Then("only the {word} field should show {string}")
+    public void onlyFieldShouldShow(String field, String message) {
+        assertEquals(message, loginPage.getFieldError(field));
+        assertEquals("other fields should have no error", 1, loginPage.getFieldErrors().size());
+    }
+
     @Then("I should be on the login page")
     public void iShouldBeOnTheLoginPage() {
         assertTrue("login page not shown", loginPage.isLoaded());

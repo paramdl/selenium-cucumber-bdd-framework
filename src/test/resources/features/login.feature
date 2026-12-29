@@ -29,9 +29,28 @@ Feature: Login
     Then both fields should show "Required"
 
   @regression
+  Scenario Outline: Only the empty field is marked as required
+    When I log in with username "<username>" and password "<password>"
+    Then only the <empty> field should show "Required"
+
+    Examples:
+      | empty    | username | password |
+      | username |          | admin123 |
+      | password | Admin    |          |
+
+  @regression
   Scenario: Logging out returns to the login page
     When I log in with valid admin credentials
     And I log out
+    Then I should be on the login page
+
+  @regression @security
+  Scenario: Protected pages stay closed after logging out
+    When I log in with valid admin credentials
+    And I should see the dashboard
+    And I log out
+    And I should be on the login page
+    And I open "/admin/viewSystemUsers" without logging in
     Then I should be on the login page
 
   @regression @security

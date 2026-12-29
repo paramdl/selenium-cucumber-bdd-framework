@@ -44,6 +44,12 @@ public class LoginPage extends BasePage {
         return getTexts(FIELD_ERRORS);
     }
 
+    /** Error shown under one field; the name is the input's name attribute (username or password). */
+    public String getFieldError(String inputName) {
+        return getText(By.xpath("//input[@name='" + inputName + "']/ancestor::div[contains(@class,'oxd-input-group')]"
+                + "//span[contains(@class,'oxd-input-field-error-message')]"));
+    }
+
     public boolean isLoaded() {
         WaitUtil.waitForUrl("/auth/login");
         return WaitUtil.waitForVisible(LOGIN_BUTTON).isDisplayed();
