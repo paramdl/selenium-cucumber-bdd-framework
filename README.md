@@ -7,7 +7,7 @@ demonstrated against the public [OrangeHRM demo](https://opensource-demo.orangeh
 
 | Feature file | Scenarios | Covers |
 |---|---|---|
-| [`login.feature`](src/test/resources/features/login.feature) | 7 | Valid login, invalid credentials (data-driven), required fields, logout, protected-page redirect |
+| [`login.feature`](src/test/resources/features/login.feature) | 10 | Valid login, invalid credentials (data-driven), required fields (both and one at a time), logout, protected pages closed before login and after logout |
 | [`navigation.feature`](src/test/resources/features/navigation.feature) | 9 | Side menu contents and order, every module opens to the right route and header |
 | [`admin_users.feature`](src/test/resources/features/admin_users.feature) | 4 | User search by name, empty results, role filter returns only that role |
 
